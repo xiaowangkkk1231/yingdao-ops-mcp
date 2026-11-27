@@ -1,6 +1,6 @@
 {
   "name": "yingdao-ops-mcp",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,10 +10,15 @@
     "ops": "node src/ops-cli.mjs",
     "verify-capture": "node scripts/verify-captured-login.mjs",
     "verify-mcp": "node scripts/verify-mcp.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "extract-console": "node scripts/extract-console-operations.mjs",
+    "render-console-catalog": "node scripts/render-console-catalog.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0"
   }
 }

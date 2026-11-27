@@ -28,9 +28,8 @@ try {
         server: "yingdao_ops",
         toolCount: response.tools.length,
         tools: response.tools.map((tool) => tool.name),
-        allReadOnly: response.tools.every(
-          (tool) => tool.annotations?.readOnlyHint === true,
-        ),
+        readOnlyTools: response.tools.filter((tool) => tool.annotations?.readOnlyHint === true).map((tool) => tool.name),
+        mutatingTools: response.tools.filter((tool) => tool.annotations?.readOnlyHint !== true).map((tool) => tool.name),
         liveQuery: {
           success: runtime.structuredContent?.success,
           code: runtime.structuredContent?.code,

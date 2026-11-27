@@ -1,0 +1,33 @@
+[
+  {
+    "method": "POST", "path": "/api/dispatch/v2/schedule/list",
+    "verification": "network-observed", "httpStatus": 200,
+    "request": { "body": { "page": 1, "size": 10, "key": "<task name, optional>" } },
+    "response": { "code": 200, "success": true, "dataType": "array", "pagination": true },
+    "date": "2026-11-27", "note": "Observed default pagination and task-name search. Personal data removed."
+  },
+  {
+    "method": "POST", "path": "/api/dispatch/v2/schedule/manual/start",
+    "verification": "intercepted-before-send",
+    "request": { "query": { "scheduleUuid": "<task UUID>" }, "body": null },
+    "date": "2026-11-27", "note": "Blocked locally before network send; no production execution or success response."
+  },
+  {
+    "method": "GET", "path": "/api/tool/queue/v1/console/queues",
+    "verification": "network-observed", "httpStatus": 200,
+    "request": { "query": { "page": 1, "size": 10 } },
+    "date": "2026-11-27", "note": "Observed by opening the queue list page. Business records not retained."
+  },
+  {
+    "method": "GET", "path": "/api/console-service/menu",
+    "verification": "network-observed", "httpStatus": 200,
+    "date": "2026-11-27", "note": "Used menu routes to discover console modules."
+  },
+  {
+    "method": "GET", "path": "/api/console-service/feature-gray",
+    "verification": "network-observed", "httpStatus": 200,
+    "request": { "query": { "featureKey": "dispatch_arch5" } },
+    "response": { "code": 200, "success": true, "data": false },
+    "date": "2026-11-27"
+  }
+]
